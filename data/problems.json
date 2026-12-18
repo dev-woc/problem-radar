@@ -255,5 +255,68 @@
       "https://arxiv.org/pdf/2609.01896"
     ],
     "scores": {"reach": 8, "severity": 8, "ai_leverage": 7, "feasibility": 3, "impact_score": 70.0}
+  },
+  {
+    "id": "home-care-aide-shortage",
+    "title": "Home health/personal care aide workforce shortage",
+    "category": "Health & Aging",
+    "description": "~4M home health/personal care aides nationwide, but ~760,500 openings/yr projected through 2035 (most of any US occupation) with aide turnover around 79% industry-wide. Agencies deploying AI-enabled scheduling/documentation report 20-30% lower turnover vs manual processes, yet fewer than 1 in 4 agencies have made any AI-specific investment despite 57% already piloting/evaluating it. Clear, underexploited AI lever (scheduling, fall/hospitalization risk scoring, paperwork) on a huge, growing shortage.",
+    "source": "web scan 2026-12-18 (BLS via Becker's 2026, PHI 2026 Key Facts, AxisCare Future of Home Care report, myEZcare/Axxess 2026 Industry Growth Insights)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://reverbico.com/blog/home-health-care-statistics/",
+      "https://www.caremarketing.com/home-care-caregiver-turnover-ai-investment/",
+      "https://thestaffingwire.com/healthcare-staffing/2026-12-08-home-care-survey-61-of-agency-leaders-cite-caregiver-shortages-as-top-challenge/"
+    ],
+    "scores": {"reach": 7, "severity": 7, "ai_leverage": 7, "feasibility": 6, "impact_score": 69.5}
+  },
+  {
+    "id": "prescription-cost-abandonment",
+    "title": "Patients abandoning prescriptions due to cost, invisible to physicians",
+    "category": "Health & Aging",
+    "description": "43% of US adults skipped/altered a prescribed medication due to cost in the past year (KFF 2026); 29% of all new prescriptions go unfilled, rising to 50%+ abandonment once price exceeds $125. 96% of physicians say a patient has stopped taking a medication over cost WITHOUT telling them -- a pure information gap, not just an affordability one. AI could flag real-time cash/GoodRx-style pricing and cheaper therapeutic alternatives at the point of prescribing, closing a gap that's about visibility as much as price.",
+    "source": "web scan 2026-12-18 (KFF Health Tracking Poll Mar 2026, IQVIA 2026 Medicine Use Trends, RazorMetrics 2026 Physician Drug Cost Survey)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "Narrower, software-only angle (cost transparency + alternative suggestion at prescribing time) is more buildable solo than full pharma-pricing reform.",
+    "citations": [
+      "https://www.kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/",
+      "https://www.judi.health/insights/ah110---inside-the-2026-u-s-medicine-use-trends-report-with-michael-kleinrock",
+      "https://medcitynews.com/2026/09/report-high-drug-costs-are-creating-hidden-burden-for-physicians/"
+    ],
+    "scores": {"reach": 9, "severity": 7, "ai_leverage": 5, "feasibility": 5, "impact_score": 68.0}
+  },
+  {
+    "id": "deepfake-election-misinformation",
+    "title": "AI deepfakes undermining election integrity",
+    "category": "Safety & Fraud",
+    "description": "Election-related deepfake incidents reached 233 across 46 countries (4.2B people) and are up 27% YoY in 2026; US-specific deepfake political videos tripled to 1,200+ in Q1 2026 alone. Voters correctly identify deepfakes only ~16% of the time regardless of self-rated familiarity, and built-in social-platform AI safeguards are bypassed 81% of the time when a reference photo is supplied. Best detection tools hit ~85% on obvious fakes but fall to ~60% on sophisticated hybrids. $137M already spent on AI-generated midterm ads, mostly unlabeled.",
+    "source": "web scan 2026-12-18 (Surfshark election-deepfakes research, ISD 'Safeguards in name only' report, GeekWire/Etzioni, UK Electoral Commission briefing)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "High severity/reach but a crowded, adversarial, well-funded space (platforms, Stanford Internet Observatory, TrueMedia.org); solo feasibility is low unless scoped to a narrow niche (e.g. local/down-ballot races ignored by big detectors).",
+    "citations": [
+      "https://surfshark.com/research/chart/election-deepfakes",
+      "https://ppc.land/a-photo-gets-past-social-apps-deepfake-guards-81-of-the-time-isd-finds/",
+      "https://www.geekwire.com/2026/etzioni-on-ai-137m-ai-generated-midterm-ads/"
+    ],
+    "scores": {"reach": 10, "severity": 8, "ai_leverage": 7, "feasibility": 2, "impact_score": 70.3}
+  },
+  {
+    "id": "small-landlord-tenant-fraud",
+    "title": "Rental application fraud hitting small/independent landlords",
+    "category": "Safety & Fraud",
+    "description": "82% of landlords/property managers worry about tenant-application fraud and 67% have encountered it in the past 5 years; 46% have lost $5,000+ to a single fraudulent tenant, and 42% discovered the person who moved in wasn't who was approved. Fraud is rated harder to detect than a year ago by 67% of respondents -- commercial screening tools (Checkr, Snappt) exist but target large multifamily operators; small/independent landlords who own much of US rental housing are underserved and most exposed per-unit.",
+    "source": "web scan 2026-12-18 (Checkr 2026 State of Rental Fraud survey n=1,400, Baselane rental fraud statistics, Snappt H1 2026 fraud data)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "Niche worth testing: a cheap, small-landlord-focused screening/verification layer vs enterprise tools priced for property management companies.",
+    "citations": [
+      "https://tenant.checkr.com/resources/articles/2026-rental-fraud-report",
+      "https://www.baselane.com/resources/rental-application-fraud-statistics",
+      "https://echopm.app/blog/rental-fraud-statistics-2026"
+    ],
+    "scores": {"reach": 5, "severity": 6, "ai_leverage": 6, "feasibility": 7, "impact_score": 59.0}
   }
 ]
