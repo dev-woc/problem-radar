@@ -1,0 +1,51 @@
+[
+  {
+    "id": "miami-traffic-cams",
+    "title": "Miami-Dade traffic camera reliability",
+    "description": "~60% of FL511 camera image URLs 404. Verified-only dashboard, auto-recheck, outage flagging.",
+    "source": "Jordan / roadwatch project overlap",
+    "status": "scoped",
+    "note": "Overlaps with roadwatch (flood/hazard detection) and FL511 probe work already done.",
+    "spun_off_project": "roadwatch"
+  },
+  {
+    "id": "trading-backtest-vs-live",
+    "title": "Trading bot backtest-vs-live signal tracker",
+    "description": "Compare backtest claims vs real signal outcomes over time, flag overfit strategies.",
+    "source": "Jordan",
+    "status": "new",
+    "spun_off_project": null
+  },
+  {
+    "id": "discord-channel-health",
+    "title": "Discord project channel health auditor",
+    "description": "Scan dev-woc project channels, flag stalled threads/dead projects, report back weekly.",
+    "source": "Jordan",
+    "status": "new",
+    "spun_off_project": null
+  },
+  {
+    "id": "fleet-observability",
+    "title": "Hermes/agent fleet observability gap",
+    "description": "Single status dashboard: gateway health, pool quota, per-agent health, instead of reactive discovery.",
+    "source": "Jordan",
+    "status": "new",
+    "spun_off_project": null
+  },
+  {
+    "id": "flaky-feed-framework",
+    "title": "Reusable flaky public-data-feed framework",
+    "description": "Generalize the FL511 HEAD-probe/verify/cache-good/alert-on-rot pattern for any unreliable public API/scraper.",
+    "source": "Jordan",
+    "status": "new",
+    "spun_off_project": null
+  },
+  {
+    "id": "public-road-status-tool",
+    "title": "Public 'is this road clear' tool",
+    "description": "Outward-facing South Florida commuter tool using verified-only camera data.",
+    "source": "Jordan",
+    "status": "new",
+    "spun_off_project": null
+  }
+]

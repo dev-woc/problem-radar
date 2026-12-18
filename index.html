@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem Radar</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --card: #15181d;
+    --border: #2a2f36;
+    --text: #e6e8eb;
+    --muted: #8b93a1;
+    --accent: #5fb3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem 1.5rem 4rem;
+  }
+  header {
+    max-width: 960px;
+    margin: 0 auto 2rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+  main { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .title { font-size: 1.1rem; font-weight: 600; }
+  .status {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-new { background: #2a3550; color: #9ec2ff; }
+  .status-scoped { background: #3a3220; color: #f0c674; }
+  .status-building { background: #2e4030; color: #8fd99a; }
+  .status-shipped { background: #1f4a33; color: #5fe39a; }
+  .status-shelved { background: #333; color: #999; }
+  .desc { color: #c7cbd1; margin: 0.5rem 0 0.4rem; line-height: 1.4; }
+  .meta { color: var(--muted); font-size: 0.82rem; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .meta a { color: var(--accent); }
+  footer { max-width: 960px; margin: 2rem auto 0; color: var(--muted); font-size: 0.8rem; }
+  .count { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Problem Radar</h1>
+  <div class="sub">Candidate real-world problems. Finding them is step one; this page tracks which ones are worth solving.</div>
+</header>
+<main id="list"></main>
+<footer>
+  <div id="count" class="count"></div>
+  <div>Source: <a href="https://github.com/dev-woc/problem-radar" style="color:#5fb3ff">dev-woc/problem-radar</a></div>
+</footer>
+<script>
+fetch('data/problems.json')
+  .then(r => r.json())
+  .then(data => {
+    const list = document.getElementById('list');
+    const count = document.getElementById('count');
+    count.textContent = data.length + ' problem' + (data.length === 1 ? '' : 's') + ' tracked';
+    data.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const spun = p.spun_off_project
+        ? `<a href="https://github.com/dev-woc/${p.spun_off_project}">spun off → ${p.spun_off_project}</a>`
+        : '';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="title">${p.title}</div>
+          <div class="status status-${p.status}">${p.status}</div>
+        </div>
+        <p class="desc">${p.description}</p>
+        <div class="meta">
+          <span>source: ${p.source}</span>
+          ${p.note ? `<span>${p.note}</span>` : ''}
+          ${spun}
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  })
+  .catch(err => {
+    document.getElementById('list').innerHTML = '<p style="color:#f66">Failed to load problems.json: ' + err + '</p>';
+  });
+</script>
+</body>
+</html>
