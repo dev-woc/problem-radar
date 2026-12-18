@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Problem Radar</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   :root {
     --bg: #0b0d10;
@@ -21,10 +22,42 @@
     color: var(--text);
     padding: 2rem 1.5rem 4rem;
   }
-  header, .toolbar { max-width: 1000px; margin: 0 auto; }
-  header { margin-bottom: 1rem; }
+  header, .toolbar, .stats, .charts { max-width: 1100px; margin: 0 auto; }
+  header { margin-bottom: 1.2rem; }
   h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
   .sub { color: var(--muted); font-size: 0.95rem; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.8rem 1rem;
+  }
+  .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .stat .label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 0.1rem; }
+
+  .charts {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.1rem;
+  }
+  .chart-card h3 { margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+  .chart-card.wide { grid-column: 1 / -1; }
+  .chart-wrap { position: relative; height: 320px; }
+  .chart-wrap.tall { height: 420px; }
+  @media (max-width: 800px) {
+    .charts { grid-template-columns: 1fr; }
+  }
+
   .toolbar {
     display: flex; gap: 0.5rem; flex-wrap: wrap;
     margin-bottom: 1.2rem;
@@ -35,7 +68,7 @@
     border-radius: 999px; cursor: pointer; user-select: none;
   }
   .chip.active { border-color: var(--accent); color: var(--accent); }
-  main { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+  main { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -76,7 +109,7 @@
   .scores-row b { color: #c7cbd1; }
   .citations { margin-top: 0.5rem; font-size: 0.76rem; }
   .citations a { color: var(--accent); display: block; margin-top: 0.15rem; word-break: break-all; }
-  footer { max-width: 1000px; margin: 2rem auto 0; color: var(--muted); font-size: 0.8rem; }
+  footer { max-width: 1100px; margin: 2rem auto 0; color: var(--muted); font-size: 0.8rem; }
   .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.3rem; }
 </style>
 </head>
@@ -85,6 +118,28 @@
   <h1>🎯 Problem Radar</h1>
   <div class="sub">Candidate real-world problems, scored for impact. Finding them is step one; scoring tells you which ones are worth solving.</div>
 </header>
+
+<div class="stats" id="stats"></div>
+
+<div class="charts">
+  <div class="chart-card wide">
+    <h3>Impact score, highest to lowest</h3>
+    <div class="chart-wrap tall"><canvas id="chartBar"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>Status breakdown</h3>
+    <div class="chart-wrap"><canvas id="chartStatus"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>Category breakdown</h3>
+    <div class="chart-wrap"><canvas id="chartCategory"></canvas></div>
+  </div>
+  <div class="chart-card wide">
+    <h3>AI leverage vs. feasibility (bubble size = reach)</h3>
+    <div class="chart-wrap tall"><canvas id="chartBubble"></canvas></div>
+  </div>
+</div>
+
 <div class="toolbar" id="filters"></div>
 <main id="list"></main>
 <footer>
@@ -94,6 +149,129 @@
 <script>
 let ALL = [];
 let activeCategory = 'All';
+const CHARTS = {};
+
+const PALETTE = ['#5fb3ff', '#f0c674', '#8fd99a', '#e58fb0', '#b48ff0', '#ff9f6b', '#6bd8e5'];
+const STATUS_COLOR = {
+  new: '#9ec2ff', scoped: '#f0c674', building: '#8fd99a', shipped: '#5fe39a', shelved: '#999'
+};
+
+function colorFor(key, list) {
+  const idx = list.indexOf(key);
+  return PALETTE[idx % PALETTE.length];
+}
+
+function renderStats() {
+  const stats = document.getElementById('stats');
+  const total = ALL.length;
+  const byStatus = {};
+  ALL.forEach(p => { byStatus[p.status] = (byStatus[p.status] || 0) + 1; });
+  const avgImpact = total ? (ALL.reduce((sum, p) => sum + (p.scores?.impact_score || 0), 0) / total).toFixed(1) : '0';
+  const spunOff = ALL.filter(p => p.spun_off_project).length;
+  const top = [...ALL].sort((a, b) => (b.scores?.impact_score || 0) - (a.scores?.impact_score || 0))[0];
+
+  const cells = [
+    { num: total, label: 'Problems tracked' },
+    { num: avgImpact, label: 'Avg impact score' },
+    { num: byStatus.new || 0, label: 'New' },
+    { num: byStatus.scoped || 0, label: 'Scoped' },
+    { num: byStatus.building || 0, label: 'Building' },
+    { num: byStatus.shipped || 0, label: 'Shipped' },
+    { num: spunOff, label: 'Spun off to projects' },
+    { num: top ? top.scores.impact_score : '-', label: top ? 'Top: ' + top.title.slice(0, 22) : 'Top score' },
+  ];
+  stats.innerHTML = cells.map(c => `<div class="stat"><div class="num">${c.num}</div><div class="label">${c.label}</div></div>`).join('');
+}
+
+function destroyCharts() {
+  Object.values(CHARTS).forEach(c => c && c.destroy());
+}
+
+function renderCharts() {
+  destroyCharts();
+  const data = [...ALL].sort((a, b) => (b.scores?.impact_score || 0) - (a.scores?.impact_score || 0));
+  const categories = [...new Set(ALL.map(p => p.category || 'Uncategorized'))];
+
+  // Bar chart: impact score per problem
+  CHARTS.bar = new Chart(document.getElementById('chartBar'), {
+    type: 'bar',
+    data: {
+      labels: data.map(p => p.title),
+      datasets: [{
+        label: 'Impact score',
+        data: data.map(p => p.scores?.impact_score || 0),
+        backgroundColor: data.map(p => colorFor(p.category || 'Uncategorized', categories)),
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { max: 100, ticks: { color: '#8b93a1' }, grid: { color: '#2a2f36' } },
+        y: { ticks: { color: '#c7cbd1', font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Status donut
+  const statuses = ['new', 'scoped', 'building', 'shipped', 'shelved'];
+  const statusCounts = statuses.map(s => ALL.filter(p => p.status === s).length);
+  CHARTS.status = new Chart(document.getElementById('chartStatus'), {
+    type: 'doughnut',
+    data: {
+      labels: statuses,
+      datasets: [{ data: statusCounts, backgroundColor: statuses.map(s => STATUS_COLOR[s]) }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: '#c7cbd1', font: { size: 11 } } } }
+    }
+  });
+
+  // Category donut
+  const catCounts = categories.map(c => ALL.filter(p => (p.category || 'Uncategorized') === c).length);
+  CHARTS.category = new Chart(document.getElementById('chartCategory'), {
+    type: 'doughnut',
+    data: {
+      labels: categories,
+      datasets: [{ data: catCounts, backgroundColor: categories.map((c, i) => PALETTE[i % PALETTE.length]) }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: '#c7cbd1', font: { size: 10 } } } }
+    }
+  });
+
+  // Bubble: ai_leverage vs feasibility, size = reach
+  CHARTS.bubble = new Chart(document.getElementById('chartBubble'), {
+    type: 'bubble',
+    data: {
+      datasets: categories.map((cat, i) => ({
+        label: cat,
+        backgroundColor: PALETTE[i % PALETTE.length] + 'aa',
+        data: ALL.filter(p => (p.category || 'Uncategorized') === cat).map(p => ({
+          x: p.scores?.feasibility || 0,
+          y: p.scores?.ai_leverage || 0,
+          r: 4 + (p.scores?.reach || 0) * 1.6,
+          title: p.title
+        }))
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#c7cbd1', font: { size: 10 } } },
+        tooltip: { callbacks: { label: (ctx) => `${ctx.raw.title} (reach ${((ctx.raw.r - 4) / 1.6).toFixed(0)})` } }
+      },
+      scales: {
+        x: { title: { display: true, text: 'Feasibility', color: '#8b93a1' }, min: 0, max: 10, ticks: { color: '#8b93a1' }, grid: { color: '#2a2f36' } },
+        y: { title: { display: true, text: 'AI leverage', color: '#8b93a1' }, min: 0, max: 10, ticks: { color: '#8b93a1' }, grid: { color: '#2a2f36' } }
+      }
+    }
+  });
+}
 
 function render() {
   const list = document.getElementById('list');
@@ -156,6 +334,8 @@ fetch('data/problems.json')
   .then(r => r.json())
   .then(data => {
     ALL = data;
+    renderStats();
+    renderCharts();
     renderFilters();
     render();
   })
