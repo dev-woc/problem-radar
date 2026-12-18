@@ -2,50 +2,145 @@
   {
     "id": "miami-traffic-cams",
     "title": "Miami-Dade traffic camera reliability",
+    "category": "Infrastructure & Civic",
     "description": "~60% of FL511 camera image URLs 404. Verified-only dashboard, auto-recheck, outage flagging.",
     "source": "Jordan / roadwatch project overlap",
     "status": "scoped",
     "note": "Overlaps with roadwatch (flood/hazard detection) and FL511 probe work already done.",
-    "spun_off_project": "roadwatch"
+    "spun_off_project": "roadwatch",
+    "citations": [],
+    "scores": {"reach": 3, "severity": 5, "ai_leverage": 6, "feasibility": 8, "impact_score": 51.0}
   },
   {
     "id": "trading-backtest-vs-live",
     "title": "Trading bot backtest-vs-live signal tracker",
+    "category": "Internal/Ops",
     "description": "Compare backtest claims vs real signal outcomes over time, flag overfit strategies.",
     "source": "Jordan",
     "status": "new",
-    "spun_off_project": null
+    "spun_off_project": null,
+    "citations": [],
+    "scores": {"reach": 1, "severity": 4, "ai_leverage": 5, "feasibility": 8, "impact_score": 39.5}
   },
   {
     "id": "discord-channel-health",
     "title": "Discord project channel health auditor",
+    "category": "Internal/Ops",
     "description": "Scan dev-woc project channels, flag stalled threads/dead projects, report back weekly.",
     "source": "Jordan",
     "status": "new",
-    "spun_off_project": null
+    "spun_off_project": null,
+    "citations": [],
+    "scores": {"reach": 1, "severity": 3, "ai_leverage": 6, "feasibility": 9, "impact_score": 40.5}
   },
   {
     "id": "fleet-observability",
     "title": "Hermes/agent fleet observability gap",
+    "category": "Internal/Ops",
     "description": "Single status dashboard: gateway health, pool quota, per-agent health, instead of reactive discovery.",
     "source": "Jordan",
     "status": "new",
-    "spun_off_project": null
+    "spun_off_project": null,
+    "citations": [],
+    "scores": {"reach": 1, "severity": 5, "ai_leverage": 5, "feasibility": 7, "impact_score": 41.0}
   },
   {
     "id": "flaky-feed-framework",
     "title": "Reusable flaky public-data-feed framework",
+    "category": "Internal/Ops",
     "description": "Generalize the FL511 HEAD-probe/verify/cache-good/alert-on-rot pattern for any unreliable public API/scraper.",
     "source": "Jordan",
     "status": "new",
-    "spun_off_project": null
+    "spun_off_project": null,
+    "citations": [],
+    "scores": {"reach": 2, "severity": 4, "ai_leverage": 4, "feasibility": 8, "impact_score": 40.0}
   },
   {
     "id": "public-road-status-tool",
     "title": "Public 'is this road clear' tool",
+    "category": "Infrastructure & Civic",
     "description": "Outward-facing South Florida commuter tool using verified-only camera data.",
     "source": "Jordan",
     "status": "new",
-    "spun_off_project": null
+    "spun_off_project": null,
+    "citations": [],
+    "scores": {"reach": 4, "severity": 4, "ai_leverage": 5, "feasibility": 6, "impact_score": 45.5}
+  },
+  {
+    "id": "elderly-isolation",
+    "title": "Elderly social isolation & loneliness",
+    "category": "Health & Aging",
+    "description": "Roughly 1 in 4-3 adults 65+ are socially isolated; linked to 50% higher dementia risk, 29% higher heart disease risk, $6.7-9B/yr added Medicare cost. AI check-in companions / family-alert agents could catch decline early and reduce isolation, but no software fix replaces human contact.",
+    "source": "web scan 2026-12-17 (Meals on Wheels America, Congress.gov S.Hrg 119-58, Univ. Michigan Nat'l Poll on Healthy Aging)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://www.mealsonwheelsamerica.org/issues/loneliness-and-isolation/",
+      "https://www.congress.gov/event/119th-congress/senate-event/LC74387/text",
+      "https://medschool.umich.edu/health-lab/1-3-older-adults-still-experience-loneliness-and-isolation"
+    ],
+    "scores": {"reach": 9, "severity": 7, "ai_leverage": 6, "feasibility": 5, "impact_score": 70.5}
+  },
+  {
+    "id": "smb-ai-voice-fraud",
+    "title": "AI voice-clone / social-engineering fraud against SMBs",
+    "category": "Safety & Fraud",
+    "description": "70% of US small businesses breached in past year; 69% got a cloned-voice call, 63% an AI-phishing message, 46% a deepfake video call. 45% of combined social-eng+technical incidents cost $100k+. FBI logged $893M in AI-referenced fraud losses in 2025 (1,210% YoY surge). Real-time voice-clone/deepfake detection for SMB calls is a squarely-AI problem.",
+    "source": "web scan 2026-12-17 (ITRC 2026 Business Impact Report, FBI IC3, eyesift.com)",
+    "status": "scoped",
+    "note": "Directly overlaps shield-smb (already an NSF SBIR candidate project).",
+    "spun_off_project": "shield-smb",
+    "citations": [
+      "https://www.idtheftcenter.org/wp-content/uploads/2026/12/The-2026-ITRC-Business-Impact-Report.pdf",
+      "https://www.eyesift.com/blog/ai-voice-cloning-scam-statistics-2026/",
+      "https://www.helpnetsecurity.com/2026/12/17/itrc-small-business-cyberattacks/"
+    ],
+    "scores": {"reach": 6, "severity": 8, "ai_leverage": 8, "feasibility": 7, "impact_score": 72.5}
+  },
+  {
+    "id": "rural-healthcare-access",
+    "title": "Rural healthcare access / workforce shortage",
+    "category": "Health & Aging",
+    "description": "102M Americans (30% of US pop) live in primary-care shortage areas, 62% of them rural. 100+ rural hospitals closed in a decade (4M people affected), 1 in 3 remaining at risk. AI triage/scheduling/telehealth-assist tools help but don't fix the underlying workforce gap (short ~400k nursing/allied health workers).",
+    "source": "web scan 2026-12-17 (McKinsey, HRSA HPSA Q4 2026, Chartis 2026 Rural Health State of the State)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://www.mckinsey.com/institute-for-economic-mobility/our-insights/rural-healthcare-and-americas-340-billion-dollar-workforce-earnings-opportunity",
+      "https://data.hrsa.gov/default/generatehpsaquarterlyreport",
+      "https://www.chartis.com/insights/2026-rural-health-state-state"
+    ],
+    "scores": {"reach": 9, "severity": 8, "ai_leverage": 5, "feasibility": 4, "impact_score": 69.5}
+  },
+  {
+    "id": "food-waste-supply-chain",
+    "title": "Food waste across the supply chain",
+    "category": "Economic & Environment",
+    "description": "~1/3 of all food produced globally is lost or wasted ($1T/yr global cost); in the US, 32% of the food supply ($365B value) goes unsold/uneaten. 8-10% of global GHG emissions tied to food waste. AI demand forecasting, spoilage computer vision, and routing can cut waste, but full supply-chain scope is large; a narrow niche (single retailer/restaurant chain) is more buildable solo.",
+    "source": "web scan 2026-12-17 (FAO, ReFED 2025, UNEP Stop Food Loss and Waste)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://refed.org/food-waste/the-problem/",
+      "https://www.fao.org/policy-support/policy-themes/food-loss-and-food-waste/fao-policy-series--food-loss---food-waste",
+      "https://www.stopfoodlosswaste.org/about/facts"
+    ],
+    "scores": {"reach": 10, "severity": 6, "ai_leverage": 6, "feasibility": 4, "impact_score": 69.0}
+  },
+  {
+    "id": "flood-early-warning-gap",
+    "title": "Flood/disaster early-warning coverage gap",
+    "category": "Climate & Disaster",
+    "description": "173M people live outside early-warning message reach; countries with comprehensive multi-hazard EWS have 6-8x lower disaster mortality. Flash floods cause 85% of flood events and the highest mortality rate (5,000+ deaths/yr). AI-based flash-flood forecasting is proven to extend high-quality warnings to under-instrumented regions. Local angle: roadwatch's FL511 camera-based hazard detection is a scoped slice of this.",
+    "source": "web scan 2026-12-17 (UN EW4All, ITU, WMO/eartharxiv AI flash-flood forecasting paper)",
+    "status": "scoped",
+    "note": "Overlaps roadwatch (local Miami-Dade slice); this entry is the broader global framing.",
+    "spun_off_project": "roadwatch",
+    "citations": [
+      "https://www.un.org/sites/un2.un.org/files/early_warning_systems_press_release.pdf",
+      "https://www.itu.int/hub/2026/11/pp-26-perspective-when-warnings-are-not-enough/",
+      "https://eartharxiv.org/repository/object/12082/download/21671/"
+    ],
+    "scores": {"reach": 8, "severity": 9, "ai_leverage": 7, "feasibility": 6, "impact_score": 77.5}
   }
 ]
