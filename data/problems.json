@@ -186,5 +186,25 @@
       "https://www.threads.com/@ociubotaru/post/DeNI3TqEr5p/every-week-ai-solves-another-math-problem-meanwhile-anthropics-ai-support-agent"
     ],
     "scores": {"reach": 5, "severity": 6, "ai_leverage": 7, "feasibility": 7, "impact_score": 61.0}
+  },
+  {
+    "id": "black-student-literacy-gap",
+    "title": "Black students' reading & math proficiency gap (K-8)",
+    "category": "Health & Aging",
+    "description": "Only 17% of Black 4th graders read at NAEP proficient level nationally (vs 42% White), a gap holding for decades; 14% of Black 8th graders proficient (down from 15% in 2022). Among 13-year-olds, 50% of Black students meet the math benchmark vs 70% overall. Kids not reading proficiently by 3rd grade are 4x more likely to drop out. Drivers cited: unequal school funding (~$800/student less in high-poverty districts), inconsistent 'science of reading' instruction, and limited at-home literacy time, not innate ability. Strong counter-evidence that AI specifically helps: a 2025 RCT (Dysolve, CRESP/U. Delaware, 80% minority / 96% low-income participants) found an AI reading intervention outperformed standard instruction, moving some kids from <10th to 50th percentile in 2.5 months; Coursemojo (AI literacy platform) narrowed gaps for underserved students across two district studies. Personal to Jordan -- raised directly as a community concern, not just a stat.",
+    "source": "Jordan (personal/community concern) + web scan 2026-12-17 (EdTrust/NAEP Long-Term Trend, NAEP Nation's Report Card, Atlanta Voice, Psychology Today/CRESP Dysolve RCT, Evidence for ESSA/Coursemojo) + social media scan (Reddit r/BlackPeopleofReddit, r/blackladies, r/StLouis -- community discussion on causes, parent engagement, and local tutoring gaps)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "Highest-scoring entry so far: large reach, high severity, and unusually strong direct evidence that AI tutoring specifically (not just 'more resources') moves the needle. Needs Jordan's input on local scope (which community/district) before this becomes a real project instead of a tracked problem.",
+    "citations": [
+      "https://edtrust.org/press-room/national-test-scores-show-more-needed-for-black-and-latino-students/",
+      "https://www.theatlantavoice.com/education/black-students-reading-struggle-c97a824a",
+      "https://www.psychologytoday.com/us/blog/unlocking-language/202511/ai-beat-reading-interventions-in-clinical-trial",
+      "https://www.psychologytoday.com/us/blog/unlocking-language/202602/ai-can-help-solve-the-reading-achievement-gap",
+      "https://www.evidenceforessa.org/program/mojo/",
+      "https://www.reddit.com/r/BlackPeopleofReddit/comments/1ph186y/are_we_reading_to_our_kids_every_day_black_people/",
+      "https://www.reddit.com/r/blackladies/comments/17dirx7/children_performing_terribly_in_school/"
+    ],
+    "scores": {"reach": 8, "severity": 9, "ai_leverage": 9, "feasibility": 6, "impact_score": 82.5}
   }
 ]
