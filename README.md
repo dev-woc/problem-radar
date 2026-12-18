@@ -69,6 +69,18 @@ Append an object to `data/problems.json`:
 
 Compute `impact_score` with the formula above rather than guessing it.
 
+## Sources
+
+Problems come from three places, noted in each entry's `source` field:
+- Jordan (direct asks, own project overlaps)
+- Web scan (news, reports, statistics — cited)
+- Social media scan (Reddit threads, X/Twitter posts — real complaints and
+  recurring pain points from people actually living the problem, cited
+  with the thread/post URL). `xurl` (official X API CLI) isn't
+  authenticated on this box yet, so social scans currently go through web
+  search indexing Reddit/X content rather than the live API; switch to
+  `xurl search` once OAuth is set up for live/fresher results.
+
 ## Deploy
 
 Static site on Vercel (project `problem-radar`, connected to this repo):

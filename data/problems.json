@@ -142,5 +142,49 @@
       "https://eartharxiv.org/repository/object/12082/download/21671/"
     ],
     "scores": {"reach": 8, "severity": 9, "ai_leverage": 7, "feasibility": 6, "impact_score": 77.5}
+  },
+  {
+    "id": "smb-admin-overload",
+    "title": "Small business owners drowning in manual admin/scheduling/follow-up",
+    "category": "Economic & Environment",
+    "description": "Recurring complaint across r/Businessowners, r/smallbusiness, r/AskReddit (2026 threads): owners spend ~5 of 12 working hours/day on 'digital housekeeping' -- chasing unresponsive leads, reconciling missing receipts, answering the same questions repeatedly, unclear back-and-forth scheduling. ~80% of customer questions repeat. This is squarely agentic-AI territory (scheduling, inbox triage, document chasing) and not covered by any existing dev-woc project.",
+    "source": "social media scan 2026-12-17 (Reddit r/Businessowners, r/smallbusiness, r/AskReddit threads)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://www.reddit.com/r/Businessowners/comments/1rc9trl/whats_the_single_biggest_problem_draining_your/",
+      "https://www.reddit.com/r/smallbusiness/comments/1ryq3in/its_2026_what_is_the_most_stupidly_manual_thing/",
+      "https://www.reddit.com/r/AskReddit/comments/1ultmx7/small_business_owners_of_reddit_what_is_a_problem/"
+    ],
+    "scores": {"reach": 6, "severity": 5, "ai_leverage": 8, "feasibility": 8, "impact_score": 65.0}
+  },
+  {
+    "id": "digital-attention-fragmentation",
+    "title": "Digital attention fragmentation / decision fatigue across disjointed tools",
+    "category": "Internal/Ops",
+    "description": "Recurring theme on Reddit (r/AskReddit, r/ADHD, r/SideProject/AppIdeas): messages, email, notes, tabs, saved articles and task apps all store information but none synthesize it into 'what actually matters right now.' People explicitly ask for a context-aware priority layer, not another task manager. High reach (anyone with a fragmented digital life) but vague/subjective severity and needs broad app integration to do well.",
+    "source": "social media scan 2026-12-17 (Reddit r/AskReddit, r/ADHD, r/SideProject threads)",
+    "status": "new",
+    "spun_off_project": null,
+    "citations": [
+      "https://www.reddit.com/r/AskReddit/comments/1sxu74p/whats_the_single_biggest_most_painful_and_most/",
+      "https://www.reddit.com/r/ADHD/comments/1o01xfa/i_wish_there_was_an_app_that_would_take_the/",
+      "https://www.reddit.com/r/SideProject/comments/1ilyycg/whats_your_i_wish_there_was_an_app_for_that/"
+    ],
+    "scores": {"reach": 8, "severity": 4, "ai_leverage": 7, "feasibility": 5, "impact_score": 61.0}
+  },
+  {
+    "id": "ai-agent-escalation-failure",
+    "title": "Autonomous AI support/service agents making irreversible bad calls with no human escalation",
+    "category": "Safety & Fraud",
+    "description": "Viral complaint pattern on X/Threads (e.g. an AI support agent cancelling a user's paid subscription on a routine downgrade request, then no human path to fix it for 12+ days). As companies hand more decisions to autonomous agents, the real-world problem is the lack of a guaranteed human-escalation / claim-verification layer before an agent takes an irreversible action. Directly in scope for agentproof (runtime verification for autonomous AI agents, already a dev-woc NSF SBIR candidate).",
+    "source": "social media scan 2026-12-17 (X/Threads posts, incl. threads.com/@ociubotaru)",
+    "status": "scoped",
+    "note": "Overlaps agentproof (claim-vs-evidence checks, stall detection).",
+    "spun_off_project": "agentproof",
+    "citations": [
+      "https://www.threads.com/@ociubotaru/post/DeNI3TqEr5p/every-week-ai-solves-another-math-problem-meanwhile-anthropics-ai-support-agent"
+    ],
+    "scores": {"reach": 5, "severity": 6, "ai_leverage": 7, "feasibility": 7, "impact_score": 61.0}
   }
 ]
