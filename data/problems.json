@@ -206,5 +206,54 @@
       "https://www.reddit.com/r/blackladies/comments/17dirx7/children_performing_terribly_in_school/"
     ],
     "scores": {"reach": 8, "severity": 9, "ai_leverage": 9, "feasibility": 6, "impact_score": 82.5}
+  },
+  {
+    "id": "mental-health-access-gap",
+    "title": "Mental health therapist shortage / waitlist crisis",
+    "category": "Health & Aging",
+    "description": "157M Americans live in mental-health professional shortage areas (only ~26-27% of need met, HRSA Q3 2026); outpatient therapy waitlists run 6-12 weeks with 15-30% of waitlisted patients dropping off before being seen. 9-10% of clinicians already report patients substituting unmonitored AI chatbots for care, and 18% have seen that worsen outcomes. AI cancellation-fill/waitlist-recovery tools already show 40-60% fill rates within 24h vs <10% manual -- a narrower, safer AI lever than chatbot-as-therapist.",
+    "source": "web scan 2026-12-18 (HRSA HPSA Q3 2026, ICANotes Clinician Survey 2026, Bevado Therapy Waitlist Economics 2026, physicianintheloop.org)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "AI angle should be triage/scheduling/waitlist-fill, not chatbot-as-therapist -- that substitution is already causing documented harm.",
+    "citations": [
+      "https://www.bitcot.com/mental-health-app-development-with-ai/",
+      "https://www.cincinnati.com/press-release/story/93364/1-in-10-mental-health-clinicians-report-patients-turning-to-ai-chatbots-for-emotional-support",
+      "https://www.bevado.com/therapy/reports/therapy-waitlist-economics-2026",
+      "https://physicianintheloop.org/specials/wait-is-the-risk/"
+    ],
+    "scores": {"reach": 8, "severity": 8, "ai_leverage": 6, "feasibility": 7, "impact_score": 73.5}
+  },
+  {
+    "id": "medication-adherence-elderly",
+    "title": "Medication non-adherence among older adults",
+    "category": "Health & Aging",
+    "description": "4.3M older Americans live alone with memory/thinking problems (~1/4 of those with dementia or MCI); medication errors raise hospitalization odds by 71%. AI-integrated reminder/dispenser systems show measurable gains: one study found a 28% adherence increase over 6 months, another up to 31% fewer missed doses. UC Davis is running a 2026 RCT (HiDO device, video-confirmed dosing) for exactly this population.",
+    "source": "web scan 2026-12-18 (UC Davis Health trial 2026, PMC systematic review, Appl Ergon. 2026 Oct)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "Hardware-dependent (pill dispensers/sensors), which caps solo feasibility vs a pure-software play.",
+    "citations": [
+      "https://health.ucdavis.edu/medical-school/news/headlines/clinical-trial-tests-ai-assisted-medication-device-for-older-adults-with-memory-loss/2026/09",
+      "https://europepmc.org/articles/pmc13163944?pdf=render",
+      "https://pubmed.ncbi.nlm.nih.gov/41934764/"
+    ],
+    "scores": {"reach": 7, "severity": 8, "ai_leverage": 7, "feasibility": 4, "impact_score": 68.5}
+  },
+  {
+    "id": "power-outage-prediction-extreme-weather",
+    "title": "Extreme-weather power outage prediction gap",
+    "category": "Climate & Disaster",
+    "description": "Severe weather drives $50-150B/yr in US power-outage economic losses; high winds alone cause 80-90% of storm-related grid damage. Multiple 2026 ML efforts (NASA/UAlbany satellite-fused forecasting, LSTM/GNN county-level models, OutageDiT foundation model at NeurIPS 2026) prove AI measurably improves where/when prediction, but it's a crowded, data-intensive research space -- a solo build would need to find a narrow local niche (e.g. a specific utility territory or county) rather than compete on the national forecast itself.",
+    "source": "web scan 2026-12-18 (UAlbany/NASA press release, arXiv 2512.22699, arXiv 2609.01896 OutageDiT/NeurIPS 2026)",
+    "status": "new",
+    "spun_off_project": null,
+    "note": "Academically crowded; feasibility solo is low unless scoped to one local utility/county rather than a national model.",
+    "citations": [
+      "https://www.albany.edu/news-center/news/2026-ualbany-researchers-partner-nasa-build-ai-tool-predicting-power-outages",
+      "https://arxiv.org/html/2512.22699v2",
+      "https://arxiv.org/pdf/2609.01896"
+    ],
+    "scores": {"reach": 8, "severity": 8, "ai_leverage": 7, "feasibility": 3, "impact_score": 70.0}
   }
 ]
